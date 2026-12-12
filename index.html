@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Persona Development | UX Intern Project</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#f6f7fb;color:#1a1a2e;padding:24px}
+  .header{max-width:1100px;margin:0 auto 20px;text-align:center}
+  .header h1{font-size:32px;margin-bottom:6px}
+  .header p{color:#666;line-height:1.5}
+  .badge{display:inline-block;background:#6c5ce7;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;margin:10px 0}
+  .filters{max-width:1100px;margin:0 auto 18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .filters button{border:1px solid #ddd;background:#fff;padding:9px 18px;border-radius:20px;cursor:pointer;font-weight:600}
+  .filters button.active{background:#1a1a2e;color:#fff;border-color:#1a1a2e}
+  .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:550px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07);cursor:pointer}
+  .card img{width:100%;height:200px;object-fit:cover}
+  .card-body{padding:16px}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 10px;border-radius:20px;display:inline-block}
+  .tag-student{background:#dfe6ff;color:#3b4fd8}
+  .tag-pro{background:#ffe8d1;color:#b45309}
+  .tag-owner{background:#d1f4d9;color:#157347}
+  .card h2{font-size:21px;margin:10px 0 2px}
+  .card .role{color:#888;font-size:13px}
+  .quote{background:#f0efff;padding:10px 12px;border-radius:10px;font-style:italic;font-size:14px;margin:12px 0;line-height:1.5}
+  .section{margin-top:12px}
+  .section h4{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#6c5ce7;margin-bottom:6px}
+  .section ul{list-style:none}
+  .section li{font-size:14px;line-height:1.5;padding-left:16px;position:relative;margin-bottom:5px}
+  .section li:before{content:"•";position:absolute;left:0;color:#6c5ce7;font-weight:bold}
+  .bars{margin-top:12px}
+  .bar-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+  .bar{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:10px}
+  .bar-fill{height:100%;background:#6c5ce7;border-radius:10px}
+  .detail{display:none;max-width:1100px;margin:20px auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  .detail h3{margin-bottom:10px}
+  .detail p{line-height:1.7;color:#444}
+  .footer{text-align:center;color:#999;font-size:13px;margin-top:22px}
+  .btn{margin-top:14px;background:#6c5ce7;color:#fff;border:0;padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:600;width:100%}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="badge">UX INTERN • PROJECT 1 • USER RESEARCH</span>
+  <h1>User Persona Development</h1>
+  <p><b>App:</b> PayWise - Fintech App for Easy Payments & Saving &nbsp;|&nbsp; <b>Method:</b> 12 User Interviews + Survey &nbsp;|&nbsp; <b>Goal:</b> Understand users to design better onboarding</p>
+</div>
+
+<div class="filters">
+  <button class="active" onclick="filterPersona('all',this)">All Personas</button>
+  <button onclick="filterPersona('student',this)">College Student</button>
+  <button onclick="filterPersona('pro',this)">Working Professional</button>
+  <button onclick="filterPersona('owner',this)">Small Business Owner</button>
+</div>
+
+<div class="grid" id="grid">
+
+  <!-- PERSONA 1 -->
+  <div class="card" data-type="student" onclick="showDetail(1)">
+    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&auto=format&fit=crop" alt="Priya">
+    <div class="card-body">
+      <span class="tag tag-student">PRIMARY PERSONA • 45% USERS</span>
+      <h2>Priya Sharma, 21</h2>
+      <div class="role">B.Tech Student • Visakhapatnam • Uses UPI Daily</div>
+      <div class="quote">"I want to pay in 2 seconds. If app asks too many steps, I will delete it."</div>
+      <div class="section"><h4>Goals</h4><ul><li>Split bills with friends quickly</li><li>Track monthly pocket money</li><li>Get cashback on food orders</li></ul></div>
+      <div class="section"><h4>Frustrations</h4><ul><li>Too much KYC and OTP</li><li>Confusing offers and hidden charges</li><li>App hangs on low internet</li></ul></div>
+      <div class="bars">
+        <div class="bar-row"><span>Tech Savvy</span><span>90%</span></div><div class="bar"><div class="bar-fill" style="width:90%"></div></div>
+        <div class="bar-row"><span>Price Sensitive</span><span>95%</span></div><div class="bar"><div class="bar-fill" style="width:95%"></div></div>
+      </div>
+      <button class="btn">View Full Persona →</button>
+    </div>
+  </div>
+
+  <!-- PERSONA 2 -->
+  <div class="card" data-type="pro" onclick="showDetail(2)">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop" alt="Rahul">
+    <div class="card-body">
+      <span class="tag tag-pro">SECONDARY PERSONA • 35% USERS</span>
+      <h2>Rahul Verma, 29</h2>
+      <div class="role">Software Engineer • Hyderabad • Salary ₹85,000/mo</div>
+      <div class="quote">"I don't need offers. I need safety, speed and clear statements."</div>
+      <div class="section"><h4>Goals</h4><ul><li>Pay rent, bills in one place</li><li>Auto-save 20% salary</li><li>Check spending report weekly</li></ul></div>
+      <div class="section"><h4>Frustrations</h4><ul><li>Too many notifications</li><li>No proper transaction history</li><li>Fear of fraud and wrong UPI</li></ul></div>
+      <div class="bars">
+        <div class="bar-row"><span>Tech Savvy</span><span>85%</span></div><div class="bar"><div class="bar-fill" style="width:85%"></div></div>
+        <div class="bar-row"><span>Trust Focused</span><span>98%</span></div><div class="bar"><div class="bar-fill" style="width:98%"></div></div>
+      </div>
+      <button class="btn">View Full Persona →</button>
+    </div>
+  </div>
+
+  <!-- PERSONA 3 -->
+  <div class="card" data-type="owner" onclick="showDetail(3)">
+    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop" alt="Sunita">
+    <div class="card-body">
+      <span class="tag tag-owner">TERTIARY PERSONA • 20% USERS</span>
+      <h2>Sunita Devi, 38</h2>
+      <div class="role">Kirana Shop Owner • Vijayawada • Daily ₹12,000 Collection</div>
+      <div class="quote">"If my customer pays and I don't get SMS, I get scared. Show me clearly."</div>
+      <div class="section"><h4>Goals</h4><ul><li>Accept QR payment easily</li><li>See daily collection in Telugu</li><li>Get loan for shop stock</li></ul></div>
+      <div class="section"><h4>Frustrations</h4><ul><li>English only app</li><li>Small fonts, small buttons</li><li>Cannot talk to support quickly</li></ul></div>
+      <div class="bars">
+        <div class="bar-row"><span>Tech Savvy</span><span>45%</span></div><div class="bar"><div class="bar-fill" style="width:45%"></div></div>
+        <div class="bar-row"><span>Needs Local Language</span><span>92%</span></div><div class="bar"><div class="bar-fill" style="width:92%"></div></div>
+      </div>
+      <button class="btn">View Full Persona →</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="detail" id="detailBox">
+  <h3 id="detailTitle">Click any persona to see Design Implications</h3>
+  <p id="detailText">Design implications will appear here. For example, for Priya we need 1-tap split bill. For Rahul we need security badges and clean statement. For Sunita we need Telugu language, large buttons and voice confirmation.</p>
+</div>
+
+<div class="footer">Made by UX Intern • Tools: Figma, Google Forms, HTML/CSS • Project 1 - User Persona Development</div>
+
+<script>
+const details = {
+  1: ["Priya - Design Implications", "Priya needs FAST onboarding. Design: 1. 2-step signup only. 2. Big 'Split Bill' button on home. 3. Show cashback clearly. 4. Light app that works on 4G. Don't show her complex charts."],
+  2: ["Rahul - Design Implications", "Rahul needs TRUST. Design: 1. Show '100% Secure' + transaction ID clearly. 2. Monthly report with pie chart. 3. Turn off offer notifications by default. 4. Biometric login."],
+  3: ["Sunita - Design Implications", "Sunita needs CLARITY. Design: 1. Telugu + Hindi language toggle. 2. Large font, large QR button. 3. Loud voice: '₹500 Received'. 4. One-tap call support button."]
+};
+function filterPersona(type, btn){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = (type==='all' || c.dataset.type===type) ? 'block' : 'none';
+  });
+}
+function showDetail(id){
+  document.getElementById('detailTitle').innerText = details[id][0];
+  document.getElementById('detailText').innerText = details[id][1];
+  document.getElementById('detailBox').scrollIntoView({behavior:'smooth'});
+  document.getElementById('detailBox').style.display='block';
+}
+</script>
+</body>
+</html>
